@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip; /* hides horizontal spill without breaking sticky positioning */
+}
+.main-header {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 18px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+
+.logo {
+    font-size: 30px;
+    font-weight: 600;
+    color: #1877f2;
+    white-space: nowrap;
+    padding-left: 10px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    height: 40px;
+    background: #f0f2f5;
+    border-radius: 10px;
+    padding: 1 20px;
+}
+.search-bar svg{
+    width: 35px;
+    height: 35px;
+    color: #65676b;
+    margin: 10px;
+    padding-left: 10px;
+}
+/* .search-bar i{
+    width: 25px;
+    height: 25px;   
+    color: #65676b;
+    margin: 10px;
+    padding-left: 10px;
+} */
+
+.search-bar input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 20px;
+    color: #333;
+}
+
+.search-bar input::placeholder {
+    color: #65676b;
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+}
+
+.header-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000000;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.header-icons i {
+    width: 27px;
+    height: 27px;
+    stroke-width: 2;
+    
+}
+
+.header-icons a:hover {
+    color: #527553;
+}
+
+.profilepic {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+
+}
+
+.profilepic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.address-wrapper {
+    position: relative;
+}
+
+.address-btn {
+    anchor-name: --address-trigger;
+    white-space: nowrap;
+}
+
+.address-icon {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.popup-overlay {
+    display: none;
+}
+
+.popup-overlay:target {
+    display: block;
+}
+
+.popup-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    cursor: default;
+}
+
+.address-box {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: #EECAC1;
+    padding: 12px 20px 20px;
+    border-radius: 8px;
+    width: min(300px, calc(100vw - 24px));
+    max-inline-size: calc(100vw - 24px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+@position-try --below-center {
+    position-area: block-end span-all;
+    justify-self: center;
+}
+
+@supports (position-area: block-end) {
+    .address-box {
+        position: fixed;
+        inset: auto;
+        margin-block: 8px 0;
+        margin-inline: 0;
+        position-anchor: --address-trigger;
+        position-area: block-end span-inline-start;
+        position-try-fallbacks: flip-inline, --below-center, flip-block, flip-block flip-inline;
+    }
+}
+
+.address-box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.close-loc {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+
+.closelink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.closelink:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.location {
+    font-weight: 500;
+}
+
+.srchloc {
+    height: 32px;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    padding: 5px 10px;
+}

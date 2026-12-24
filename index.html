@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Choriz</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body style="background-color: #FFF3E7">
+    <header class="main-header" style="background-color: #EECAC1" >
+
+        <div class="logo" style="display: flex;">
+            <div class="groce" style="color: #533416">GROCE</div>
+            <div class="it" style=" color: #527553 " >IT</div>
+        </div>
+        
+        <div class="search-bar">
+            <i data-lucide="search"></i>
+            <input type="text" placeholder="Search">
+        </div>
+
+
+        <nav class="header-icons">
+            <div class="address-wrapper">
+                <a href="#address-popup" class="address-btn">
+                    <span class="address-icon">
+                        <i data-lucide="map-pin-house"></i>
+                        <span>Address</span>
+                        <i data-lucide="chevron-down"></i>
+                    </span>
+                </a>
+                <div class="popup-overlay" id="address-popup">
+                    <a href="#" class="popup-backdrop" aria-label="Close location search"></a>
+                    <div class="address-box">
+                        <div class="address-box-header">
+                            <div class="location">Search Location</div>
+                            <a href="#" class="closelink" aria-label="Close location search">
+                                <i data-lucide="x" class="close-loc"></i>
+                            </a>
+                        </div>
+                        <div class="search-loc">
+                            <input type="text" class="srchloc" placeholder="search delivery location">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a href="cart.html"> <i data-lucide="shopping-cart"></i> </a>
+
+            <a href="notifications.html"> <i data-lucide="bell"></i> </a>
+
+            <!-- <a href="profile.html"> <i data-lucide="circle-user-round"></i> </a> -->
+            <a class="profilepic" href="profile.html"> <img src="images/profile.png"> </a>
+        </nav>
+        
+    </header>
+    <script>
+    lucide.createIcons();
+    </script>
+</body>
+</html>
